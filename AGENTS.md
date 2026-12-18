@@ -14,10 +14,10 @@
 
 ## 记忆系统
 
-本仓库用「常驻索引 + 按需明细」的自维护记忆，**不依赖任何插件**：
+长期记忆已改为 **dsh-plugin-memory**（store `C:\Users\Administrator\.memory`，插件每次会话自动注入 SOUL/MEMORY/index）。
 
-- 常驻指令 = `AGENTS.md`（本文件，入库）+ `AGENTS.local.md`（**本机私有，不入库**，放环境速查与私有约束）。
-- 明细记忆库 = `.dsh/memory/`（**本机私有，不入库**）。若该目录不存在，说明这份 checkout 未启用记忆系统，按普通仓库处理即可。
-- **接活前**：任务涉及本项目架构/约定时，先读 `.dsh/memory/INDEX.md`，命中再读对应 `facts/*.md`；不要为此全仓 grep 或重读 `docs/`。
-- **收尾时**：只把**会复用的结论**写进 `facts/`（一条一文件）；能从代码 / `git log` / `docs/` 直接得出、或 `docs/` 已有的**不写**。跨会话推进状态写 `state/current.md`（唯一一份，原地更新）。
-- **压缩**：满足任一条件就跑 `powershell -File scripts/memory.ps1` 并按其报告压缩——① 常驻指令（本文件 + `AGENTS.local.md`）合计 >5 KB；② `INDEX.md` >60 行；③ 单条 fact >60 行；④ 新增 ≥10 条 fact；⑤ 用户说「整理/压缩记忆」。动作与报告格式见 `.dsh/memory/README.md`。
+- **以插件记忆为准**：接活前先读插件注入的 index；命中再读 `C:\Users\Administrator\.memory\**` 的对应页面。
+- **收尾**：必须做 memory digest——更新相关页面 + `index.md` + 追加 `log.md`（插件会提醒；确无新增也要在 log 记一条说明）。
+- 旧的自维护记忆 `.dsh/memory/` 已于 2026-12-18 **冻结为只读历史**（原文亦保存在插件 `raw/coffeebean-legacy-memory-2026-12-18/`）；不要再往旧库写，避免双写分裂。
+- 插件记忆是跨项目共享的；新增页用 `coffeebean-` 前缀，改共享 `index.md`/`log.md` 要读后合并。
+- 人格尚未确认（BOOTSTRAP pending）：用户确认前不要擅自填 `SOUL.md`。
